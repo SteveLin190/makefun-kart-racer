@@ -33,7 +33,8 @@ function handInFolder(name: 'game' | 'screenshots', required: boolean): void {
     if (required) throw new Error(`main.ts: ${name}/ is missing beside main.ts, so there is nothing to hand in`);
     return;
   }
-  cpSync(source, target, { recursive: true });
+  // Skip dotfiles such as .gitkeep: grader output paths must be plain names.
+  cpSync(source, target, { recursive: true, filter: (src) => !src.split('/').pop()?.startsWith('.') });
 }
 
 /** The scorer caps this entry is built against, named in one place so the refusal report reuses them. */
